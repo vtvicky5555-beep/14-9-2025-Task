@@ -1,0 +1,80 @@
+# Library Management System
+
+class Library:
+    def __init__(self, books):
+        # Initial book list
+        self.books = books
+
+    def display_books(self):
+        print("\n📚 Available Books in the Library:")
+        if not self.books:
+            print(" - No books currently available.\n")
+        else:
+            for i, book in enumerate(self.books, start=1):
+                print(f" {i}. {book}")
+            print()
+
+    def borrow_book(self, book_name):
+        # Normalize user input
+        book_name = book_name.strip()
+        found_book = None
+
+        for book in self.books:
+            if book.lower() == book_name.lower():
+                found_book = book
+                break
+
+        if found_book:
+            self.books.remove(found_book)
+            print(f"✅ You have successfully borrowed '{found_book}'. Please return it within 7 days.\n")
+        else:
+            print(f"❌ Sorry, the book '{book_name}' is not available right now.\n")
+
+    def return_book(self, book_name):
+        book_name = book_name.strip()
+        if any(book.lower() == book_name.lower() for book in self.books):
+            print(f"⚠️ The book '{book_name}' is already in the library. Duplicate return ignored.\n")
+        else:
+            self.books.append(book_name)
+            print(f"✅ Thank you for returning '{book_name}'. We appreciate it!\n")
+
+
+
+library = Library([
+    "Python Basics",
+    "C Programming",
+    "Data Science",
+    "Machine Learning"
+])
+
+print("📖 Welcome to the School Library System!")
+
+while True:
+    print("""
+========= 📘 Library Menu =========
+1. Display available books
+2. Borrow a book
+3. Return a book
+4. Exit
+===================================
+""")
+
+    choice = input("Enter your choice (1-4): ").strip()
+
+    if choice == '1':
+        library.display_books()
+
+    elif choice == '2':
+        book = input("Enter the name of the book you want to borrow: ")
+        library.borrow_book(book)
+
+    elif choice == '3':
+        book = input("Enter the name of the book you are returning: ")
+        library.return_book(book)
+
+    elif choice == '4':
+        print("👋 Thank you for using the library system. Goodbye!")
+        break
+
+    else:
+        print("⚠️ Invalid input! Please enter a number between 1 and 4.\n")
